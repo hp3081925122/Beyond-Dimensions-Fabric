@@ -1,0 +1,35 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "refinedstorage"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "refinedstorage:quartz_enriched_iron"
+    },
+    "B": {
+      "item": "beyonddimensions:space_time_stable_frame"
+    },
+    "C": {
+      "item": "refinedstorage:machine_casing"
+    },
+    "D": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    "ABA",
+    "ACA",
+    "ADA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "beyonddimensions:rs_net_pathway"
+  }
+}

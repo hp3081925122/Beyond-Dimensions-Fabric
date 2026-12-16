@@ -1,0 +1,1 @@
+com.wintercogs.beyonddimensions.integration.module.kubejs.BD_KubeJSPlugin beyonddimensions

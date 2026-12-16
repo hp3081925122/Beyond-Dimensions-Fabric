@@ -1,0 +1,13 @@
+pluginManagement {
+    repositories {
+        // 使用与 Fabric Loom 匹配的官方仓库。
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = 'beyonddimensions'
