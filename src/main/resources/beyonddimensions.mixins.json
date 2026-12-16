@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.wintercogs.beyonddimensions.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "target.BlockEntityClientSyncMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

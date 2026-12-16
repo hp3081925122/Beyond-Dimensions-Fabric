@@ -1,0 +1,126 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'org.jetbrains.kotlin.jvm' version "${kotlin_version}"
+    id 'org.jetbrains.kotlin.plugin.compose' version "${kotlin_version}"
+    id 'maven-publish'
+}
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+    google()
+    maven {
+        name = 'Wintercogs'
+        url = 'https://maven.wintercogs.com/releases'
+    }
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content {
+            includeGroup 'maven.modrinth'
+        }
+    }
+    maven {
+        url = 'https://www.cursemaven.com'
+        content {
+            includeGroup 'curse.maven'
+        }
+    }
+    maven {
+        url = 'https://jitpack.io'
+        content {
+            includeGroup 'com.github.promeg'
+        }
+    }
+    maven {
+        url = 'https://maven.aliyun.com/repository/public'
+    }
+}
+
+version = project.mod_version
+group = project.mod_group_id
+
+base {
+    archivesName = "${project.mod_id}-${project.minecraft_version}-fabric"
+}
+
+loom {
+    accessWidenerPath = file("src/main/resources/beyonddimensions.accesswidener")
+    mods {
+        "${project.mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // CompixelUI Fabric 26.1.2 前置及 Kotlin / Compose 运行时
+    // 临时通过 Fabric JiJ 内置 CompixelUI Fabric，待 CompixelUI Fabric 在 CurseForge 过审后移除内置改为独立前置依赖
+    implementation "net.fabricmc:fabric-language-kotlin:${project.fabric_language_kotlin_version}"
+    include(implementation("dev.compixel:compixel-fabric-${project.minecraft_version}:${project.compixel_version}"))
+    implementation "dev.compixel:compixel-runtime-standard:${project.compixel_runtime_version}"
+
+    // 内置 Team Reborn Energy API 5.0.0（Fabric 26.1.2 能量标准）与 TinyPinyin（中文拼音搜索）
+    include(implementation("teamreborn:energy:${project.energy_version}") {
+        exclude(group: "net.fabricmc.fabric-api")
+    })
+    include(implementation("com.github.promeg:tinypinyin:2.0.3"))
+
+    // 26.1.2 Fabric 可选联动依赖（不写入 fabric.mod.json）
+    implementation "maven.modrinth:jei:J55aCpsE"
+    runtimeOnly "maven.modrinth:mezzconfig:KwhEDeYZ"
+    implementation "maven.modrinth:jade:Yo9xOce3"
+    compileOnly "maven.modrinth:refined-storage:kRu67Bk2"
+}
+
+processResources {
+    def modVersion = project.mod_version
+    inputs.property "version", modVersion
+
+    filesMatching("fabric.mod.json") {
+        expand "version": modVersion
+    }
+
+    from(rootProject.file('LICENSE')) {
+        into 'META-INF'
+    }
+    from(rootProject.file('THIRD_PARTY_NOTICES.md')) {
+        into 'META-INF'
+    }
+    from(rootProject.file('licenses')) {
+        into 'META-INF/licenses'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+kotlin {
+    jvmToolchain(25)
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.name}" }
+    }
+}
+
+publishing {
+    publications {
+        create("mavenJava", MavenPublication) {
+            from components.java
+        }
+    }
+}

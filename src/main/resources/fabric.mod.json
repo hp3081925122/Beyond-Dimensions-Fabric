@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "beyonddimensions",
+  "version": "${version}",
+  "name": "Beyond Dimensions Fabric",
+  "description": "Limitless dimensional storage network for items, fluids, and energy, ported to Fabric 26.1.2.",
+  "authors": [
+    "Frostbite",
+    "hp"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.wintercogs.beyonddimensions.BeyondDimensions"
+    ],
+    "client": [
+      "com.wintercogs.beyonddimensions.BeyondDimensionsClient"
+    ],
+    "jei_mod_plugin": [
+      "com.wintercogs.beyonddimensions.integration.module.jei.BDjeiPlugin"
+    ],
+    "jade": [
+      "com.wintercogs.beyonddimensions.integration.module.jade.BDJadePlugin"
+    ]
+  },
+  "accessWidener": "beyonddimensions.accesswidener",
+  "mixins": [
+    "beyonddimensions.mixins.json",
+    {
+      "config": "beyonddimensions.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.0.1",
+    "minecraft": ">=26.1.2",
+    "java": ">=25",
+    "fabric-api": ">=0.0.1",
+    "fabric-language-kotlin": ">=1.13.7+kotlin.2.2.21",
+    "compixel": ">=0.2.0"
+  }
+}

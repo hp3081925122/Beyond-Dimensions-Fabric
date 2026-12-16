@@ -1,0 +1,10 @@
+.gradle/
+.kotlin/
+build/
+run/
+runs/
+out/
+.idea/
+*.iml
+*迁移文档*.md
+docs/迁移/
