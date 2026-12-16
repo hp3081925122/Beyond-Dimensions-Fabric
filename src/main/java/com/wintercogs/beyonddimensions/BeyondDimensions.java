@@ -37,11 +37,13 @@ import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 
 /**
- * Beyond Dimensions Fabric 1.21.1 主入口（v0.8.11 全量对等实现）。
+ * Beyond Dimensions Fabric 26.1.2 主入口（v0.8.12 独立前置版）。
  */
 public class BeyondDimensions implements ModInitializer
 {
     public static final Logger LOGGER = LogUtils.getLogger();
+    // 标记当前构建采用外部 CompixelUI Fabric 独立前置
+    private static final String EXTERNAL_UI_DEPENDENCY = "compixel";
 
     @Override
     public void onInitialize()
@@ -76,7 +78,7 @@ public class BeyondDimensions implements ModInitializer
         ServerLifecycleEvents.SERVER_STARTING.register(server -> {
             BDServerHolder.setServer(server);
             Config.loadServerConfig(server);
-            LOGGER.info("Beyond Dimensions initialized (server)");
+            LOGGER.info("Beyond Dimensions Fabric initialized (server, ui={})", EXTERNAL_UI_DEPENDENCY);
         });
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             DimensionsNet.forgetLoaded(server);

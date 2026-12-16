@@ -58,10 +58,9 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-    // CompixelUI Fabric 26.1.2 前置及 Kotlin / Compose 运行时
-    // 临时通过 Fabric JiJ 内置 CompixelUI Fabric，待 CompixelUI Fabric 在 CurseForge 过审后移除内置改为独立前置依赖
+    // CompixelUI Fabric 26.1.2 独立前置及 Kotlin / Compose 运行时
     implementation "net.fabricmc:fabric-language-kotlin:${project.fabric_language_kotlin_version}"
-    include(implementation("dev.compixel:compixel-fabric-${project.minecraft_version}:${project.compixel_version}"))
+    implementation "dev.compixel:compixel-fabric-${project.minecraft_version}:${project.compixel_version}"
     implementation "dev.compixel:compixel-runtime-standard:${project.compixel_runtime_version}"
 
     // 内置 Team Reborn Energy API 5.0.0（Fabric 26.1.2 能量标准）与 TinyPinyin（中文拼音搜索）
