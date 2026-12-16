@@ -1,0 +1,88 @@
+package com.wintercogs.beyonddimensions.api.storage.key.render;
+
+import com.wintercogs.beyonddimensions.api.storage.key.IStackKey;
+import com.wintercogs.beyonddimensions.api.storage.key.IStackRender;
+import com.wintercogs.beyonddimensions.api.storage.key.impl.EnergyStackKey;
+import com.wintercogs.beyonddimensions.util.IngredientRenderer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRendering;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.minecraft.world.level.material.Fluids;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
+import java.util.Optional;
+
+public class EnergyStackKeyRender implements IStackRender
+{
+    public static final EnergyStackKeyRender INSTANCE = new EnergyStackKeyRender();
+
+    private EnergyStackKeyRender()
+    {
+    }
+
+    @Override
+    public void render(GuiGraphics gui, IStackKey<?> key, int x, int y)
+    {
+        var pose = gui.pose();
+        pose.pushPose();
+
+        // 占位图标：用水的静态贴图 + 绿色
+        TextureAtlasSprite sprite = FluidVariantRendering.getSprite(FluidVariant.of(Fluids.WATER));
+
+        if (sprite != null && sprite.atlasLocation() != MissingTextureAtlasSprite.getLocation())
+        {
+            int tint = 0xFF50F18E; // 能量绿色
+            IngredientRenderer
+                    .drawTiledSprite(gui, 16, 16, tint, 16, sprite, x, y);
+        }
+
+        pose.popPose();
+    }
+
+    @Override
+    public Component getDisplayName(IStackKey<?> key)
+    {
+        // 使用最小非空渲染栈的名称
+        return EnergyStackKey.INSTANCE.getRenderStack().getName();
+    }
+
+    @Override
+    public List<Component> getTooltipLines(IStackKey<?> key, long amount, @Nullable net.minecraft.world.entity.player.Player player,
+                                           TooltipFlag tooltipFlag)
+    {
+        return List.of(
+                getDisplayName(key),
+                Component.translatable("istack.beyonddimensions.storage_num.long_type", amount)
+        );
+    }
+
+    @Override
+    public Optional<TooltipComponent> getTooltipImage(IStackKey<?> key)
+    {
+        return Optional.empty();
+    }
+
+    @Override
+    public void renderTooltip(GuiGraphics gui, Font font, IStackKey<?> key, long amount, int mouseX, int mouseY)
+    {
+        var mc = Minecraft.getInstance();
+        TooltipFlag flag = mc.options.advancedItemTooltips ? TooltipFlag.Default.ADVANCED : TooltipFlag.Default.NORMAL;
+        gui.renderTooltip(
+                mc.font,
+                getTooltipLines(key, amount, mc.player, flag),
+                getTooltipImage(key),
+                mouseX, mouseY
+        );
+    }
+}
